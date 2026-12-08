@@ -161,9 +161,10 @@
 
   function titleOverlay(g, m, ui) {
     g.fillStyle = 'rgba(6,12,20,0.62)'; g.fillRect(0, 0, C.W, C.H);
-    text(g, 'TIDEWATER', C.CX + 4, 154, '120px ' + C.DISPLAY, 'rgba(0,0,0,0.5)');
-    text(g, 'TIDEWATER', C.CX, 150, '120px ' + C.DISPLAY, '#ffffff');
-    text(g, 'C U P', C.CX, 238, '64px ' + C.DISPLAY, '#ffe066');
+    // The title sits clear of the scoreboard bar and the boards.
+    text(g, 'TIDEWATER', C.CX + 4, 164, '104px ' + C.DISPLAY, 'rgba(0,0,0,0.5)');
+    text(g, 'TIDEWATER', C.CX, 160, '104px ' + C.DISPLAY, '#ffffff');
+    text(g, 'C U P', C.CX, 240, '56px ' + C.DISPLAY, '#ffe066');
     text(g, 'six-a-side street soccer  ·  boards are in play  ·  first to outscore the Foxes lifts the cup', C.CX, 292, '18px ' + C.FONT, '#cfe3f5');
     panel(g, 250, 326, 380, 250);
     text(g, 'CONTROLS', 274, 354, 'bold 14px ' + C.FONT, '#ffe066', 'left');

@@ -5,6 +5,8 @@
   const C = TC.cfg;
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  /** Shirt numbers by formation slot: keeper, two defenders, two midfielders, striker. */
+  const SHIRT = [1, 4, 5, 8, 10, 9];
 
   TC.createMatch = function (seed, opts) {
     const o = opts || {};
@@ -195,8 +197,10 @@
       tx = p.home.x + (b.x - C.CX) * 0.5 + sgn * 110; ty = p.home.y + (b.y - C.CY) * 0.15;
       if (p.role === 'F') {
         // The striker keeps making runs across the box to stay open.
+        // He stays on the far side of the box from the carrier, so a square pass is always on.
+        const side = own.y > C.CY ? -1 : 1;
         tx = (p.team === 0 ? C.R : C.L) - sgn * (150 + 50 * Math.sin(m.t * 0.9 + p.team));
-        ty = C.CY + 120 * Math.sin(m.t * 0.6 + p.team * 2);
+        ty = C.CY + side * (70 + 50 * Math.sin(m.t * 0.6 + p.team * 2));
       }
     } else if (own && m.cover[p.team] === p) {
       tx = b.x - sgn * 75; ty = b.y + (C.CY - b.y) * 0.35;
@@ -425,7 +429,10 @@
   function scoreGoal(m, team) {
     const b = m.ball;
     m.score[team] += 1; m.scorer = team; m.phase = 'goal'; m.phaseT = 2.8; m.shake = 0.4; m.charge = 0;
-    m.banner = { text: 'GOAL!', sub: C.TEAMS[team].name, t: 2.8, team };
+    // Credit the scorer by shirt number; a ball last touched by the conceding side is an own goal.
+    const by = b.lastP;
+    const credit = !by ? '' : by.team === team ? '  ·  No. ' + SHIRT[by.n] : '  ·  own goal';
+    m.banner = { text: 'GOAL!', sub: C.TEAMS[team].name + credit, t: 2.8, team };
     m.events.push({ type: 'goal', team });
     confetti(m, b.x, b.y, team);
     b.vx *= 0.5; b.vy *= 0.5;
